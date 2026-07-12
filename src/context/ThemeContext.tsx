@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-
+import { styra } from '@/lib/styra';
 export interface ThemeContextType {
   modernTheme: boolean;
   toggleTheme: () => void;
@@ -14,18 +14,35 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Default to false (traditional theme) as per requirement
+
   const [modernTheme, setModernTheme] = useState<boolean>(false);
   const [mounted, setMounted] = useState<boolean>(false);
 
-  // Initialize theme from localStorage on client side
+
+
+
+  async function getTheme(){
+    const theme  = await styra.getVariable('modern_theme' , false)
+    setModernTheme(Boolean(theme))
+  }
+
   useEffect(() => {
+    getTheme();
+  }, []);
+
+
+
+
+
+  
+  useEffect(() => {
+    
     const stored = localStorage.getItem('gehna-modern-theme');
     if (stored) {
       setModernTheme(stored === 'true');
     }
     setMounted(true);
   }, []);
-
   const updateRootTheme = (isModern: boolean) => {
     if (typeof window === 'undefined') return;
     const root = document.documentElement;
