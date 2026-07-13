@@ -21,11 +21,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   // Custom inline SVG rendering to guarantee gorgeous luxury artwork representation
   const renderArtPlaceholder = () => {
     const bgClass = modernTheme 
-      ? 'bg-neutral-50 border-b border-neutral-100' 
+      ? 'bg-neutral-900 border-b border-neutral-800' 
       : 'bg-[#F4ECE1] border-b border-amber-900/10';
 
-    const strokeColor = modernTheme ? '#444444' : '#6B1E23';
-    const accentColor = '#C9971B';
+    const strokeColor = modernTheme ? '#FAFAFA' : '#6B1E23';
+    const accentColor = '#E5A93B';
 
     switch (product.artStyle) {
       case 'Madhubani':
@@ -127,21 +127,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     }
   };
 
-  // Theme styling overrides
+  // Theme styling overrides for high contrast dark modern look
   const cardContainerStyle = modernTheme
-    ? 'bg-[#FFFFFF] border border-neutral-100 hover:border-accent/20 hover:shadow-sm transition-all duration-500 rounded-none group relative'
+    ? 'bg-[#121212] border border-neutral-900 hover:border-[#E5A93B]/40 hover:shadow-[0_0_15px_rgba(229,169,59,0.1)] transition-all duration-350 rounded-none group relative text-white'
     : 'bg-[#FDFBF7] border border-amber-900/10 hover:border-accent/40 shadow-sm hover:shadow-md transition-all duration-500 rounded-lg overflow-hidden group relative';
 
   const titleStyle = modernTheme
-    ? 'text-neutral-900 font-medium tracking-tight text-base font-heading'
+    ? 'text-white font-medium tracking-tight text-base font-heading group-hover:text-[#E5A93B]'
     : 'text-primary font-semibold tracking-wide text-lg font-heading';
 
   const priceStyle = modernTheme
-    ? 'text-neutral-700 font-medium text-sm'
+    ? 'text-[#E5A93B] font-semibold text-sm'
     : 'text-accent font-bold text-base';
 
   const actionButtonStyle = modernTheme
-    ? 'w-full py-2 bg-neutral-900 text-white text-xs tracking-widest uppercase hover:bg-neutral-800 transition-colors font-body rounded-none flex items-center justify-center gap-2 mt-4'
+    ? 'w-full py-2 bg-white text-black text-xs tracking-widest uppercase hover:bg-[#E5A93B] hover:text-black transition-colors font-body rounded-none flex items-center justify-center gap-2 mt-4'
     : 'w-full py-2.5 bg-primary text-secondary text-xs tracking-wider uppercase hover:bg-accent hover:text-primary transition-all font-body rounded-md flex items-center justify-center gap-2 mt-4 border border-accent/20';
 
   const formatPrice = (price: number) => {
@@ -155,7 +155,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <div className={cardContainerStyle}>
       {modernTheme && (
-        <div className="absolute top-0 inset-x-0 h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 z-20" />
+        <div className="absolute top-0 inset-x-0 h-[2px] bg-[#E5A93B] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 z-20" />
       )}
       {/* Product Image Wrapper */}
       <Link href={`/product/${product.id}`} className="block relative aspect-square overflow-hidden bg-neutral-100">
@@ -171,8 +171,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         ) : (
           renderArtPlaceholder()
         )}
-        <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-          <span className={`text-[10px] tracking-widest uppercase px-3 py-1 bg-white/95 text-neutral-900 shadow-md ${modernTheme ? 'rounded-none border border-neutral-200' : 'rounded-full'}`}>
+        <div className="absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+          <span className={`text-[10px] tracking-widest uppercase px-3 py-1 shadow-md ${
+            modernTheme 
+              ? 'bg-[#121212] text-white rounded-none border border-neutral-800' 
+              : 'bg-white/95 text-neutral-900 rounded-full'
+          }`}>
             View Details
           </span>
         </div>
@@ -189,13 +193,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             {product.category}
           </span>
           <Link href={`/product/${product.id}`} className="block mt-1">
-            <h3 className={`${titleStyle} line-clamp-1 group-hover:text-accent transition-colors`}>
+            <h3 className={`${titleStyle} line-clamp-1 transition-colors`}>
               {product.name}
             </h3>
           </Link>
           <div className="mt-1.5 flex items-center justify-between">
             <span className={priceStyle}>{formatPrice(product.price)}</span>
-            <span className="text-[10px] text-neutral-400 font-body">22kt Gold</span>
+            <span className="text-[10px] text-neutral-500 font-body">22kt Gold</span>
           </div>
         </div>
 

@@ -28,23 +28,23 @@ export default function Contact() {
   };
 
   // Theme styling overrides
-  const pageBgClass = modernTheme ? 'bg-white' : 'bg-[#FBF4E8]';
-  const textMutedClass = modernTheme ? 'text-neutral-500 font-body text-xs' : 'text-neutral-800/80 font-body text-xs';
+  const pageBgClass = modernTheme ? 'bg-[#0A0A0A] text-white' : 'bg-[#FBF4E8]';
+  const textMutedClass = modernTheme ? 'text-neutral-400 font-body text-xs' : 'text-neutral-800/80 font-body text-xs';
   
   const boxClass = modernTheme
-    ? 'bg-neutral-50 border border-neutral-100 p-8 rounded-none'
+    ? 'bg-[#121212] border border-neutral-900 p-8 rounded-none'
     : 'bg-[#FDFBF7] border border-amber-900/10 p-8 rounded-lg shadow-sm relative overflow-hidden';
 
   const headingClass = modernTheme
-    ? 'text-neutral-900 font-heading font-semibold text-lg border-b pb-2 mb-4 uppercase tracking-widest text-xs'
+    ? 'text-white font-heading font-semibold text-lg border-b border-neutral-900 pb-2 mb-4 uppercase tracking-widest text-xs'
     : 'text-primary font-heading font-bold text-xl border-b border-accent/20 pb-2 mb-4 uppercase tracking-wider text-sm';
 
   const inputClass = modernTheme
-    ? 'w-full px-3 py-2 border border-neutral-250 bg-white rounded-none focus:outline-none focus:border-neutral-500 font-body text-xs text-neutral-850'
+    ? 'w-full px-3 py-2 border border-neutral-800 bg-neutral-900 rounded-none focus:outline-none focus:border-[#E5A93B] font-body text-xs text-white'
     : 'w-full px-3 py-2 border border-accent/20 bg-[#FDFBF7] rounded focus:outline-none focus:border-primary font-body text-xs text-[#2B1B14]';
 
   const submitBtnStyle = modernTheme
-    ? 'w-full py-3 bg-neutral-900 text-white text-xs tracking-widest uppercase hover:bg-neutral-800 transition-colors font-body rounded-none flex items-center justify-center gap-2 mt-4'
+    ? 'w-full py-3 bg-white text-black text-xs tracking-widest uppercase hover:bg-[#E5A93B] hover:text-black transition-colors font-body rounded-none flex items-center justify-center gap-2 mt-4'
     : 'w-full py-3.5 bg-primary text-secondary text-xs tracking-wider uppercase hover:bg-accent hover:text-primary transition-all font-body rounded-md flex items-center justify-center gap-2 mt-4 border border-accent/20 shadow-md';
 
   const labelStyle = 'block text-[10px] uppercase tracking-wider text-neutral-450 font-body mb-1';
@@ -81,8 +81,8 @@ export default function Contact() {
                   <div className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 text-accent flex-shrink-0" />
                     <div>
-                      <span className="font-semibold text-neutral-800 block">Flagship Mansion Address:</span>
-                      <p className="text-neutral-500 mt-1 leading-relaxed">
+                      <span className={`font-semibold block ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>Flagship Mansion Address:</span>
+                      <p className={`mt-1 leading-relaxed ${modernTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>
                         Gehna Mansion, Ground Floor, 14 Shivaji Marg, Colaba, Mumbai, Maharashtra 400039
                       </p>
                     </div>
@@ -91,30 +91,32 @@ export default function Contact() {
                   <div className="flex items-start gap-3">
                     <Phone className="w-5 h-5 text-accent flex-shrink-0" />
                     <div>
-                      <span className="font-semibold text-neutral-800 block">Boutique Inquiries:</span>
-                      <p className="text-neutral-500 mt-1">+91 22 4920 4000 • concierge@gehna.com</p>
+                      <span className={`font-semibold block ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>Boutique Inquiries:</span>
+                      <p className={`mt-1 leading-relaxed ${modernTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>+91 22 4920 4000 • concierge@gehna.com</p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
                     <Clock className="w-5 h-5 text-accent flex-shrink-0" />
                     <div>
-                      <span className="font-semibold text-neutral-800 block">Viewing Hours:</span>
-                      <p className="text-neutral-500 mt-1">Daily: 11:00 AM – 8:00 PM (Prior appointments advised)</p>
+                      <span className={`font-semibold block ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>Viewing Hours:</span>
+                      <p className={`mt-1 leading-relaxed ${modernTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>Daily: 11:00 AM – 8:00 PM (Prior appointments advised)</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Styled Map Placeholder */}
                 <div className={`w-full aspect-[16/10] border mt-8 flex flex-col items-center justify-center p-4 relative ${
-                  modernTheme ? 'bg-neutral-100 border-neutral-200' : 'bg-[#F4ECE1] border-amber-900/10'
+                  modernTheme ? 'bg-neutral-900 border-neutral-800' : 'bg-[#F4ECE1] border-amber-900/10'
                 }`}>
                   <svg viewBox="0 0 100 60" className="w-full h-full opacity-60" fill="none" stroke="currentColor">
                     <path d="M10 20 H90 M10 40 H90 M30 10 V50 M70 10 V50" strokeWidth="0.5" strokeDasharray="2,2" />
                     <circle cx="50" cy="30" r="4" fill="#6B1E23" />
                     <circle cx="50" cy="30" r="1.5" fill="#C9971B" />
                   </svg>
-                  <span className="absolute text-[9px] uppercase tracking-widest text-neutral-450 font-bold bg-white/95 px-3 py-1 shadow border rounded-sm">
+                  <span className={`absolute text-[9px] uppercase tracking-widest font-bold px-3 py-1 shadow border rounded-sm ${
+                    modernTheme ? 'bg-neutral-950 text-white border-neutral-800' : 'bg-white/95 text-neutral-900'
+                  }`}>
                     Colaba, Mumbai Map Grid
                   </span>
                 </div>
@@ -138,8 +140,8 @@ export default function Contact() {
                 {sent ? (
                   <div className="text-center py-12 space-y-3">
                     <CheckCircle2 className="w-12 h-12 text-green-600 mx-auto" />
-                    <h3 className="font-heading font-semibold text-neutral-850">Message Conveyed</h3>
-                    <p className="text-xs text-neutral-500 leading-relaxed font-body max-w-sm mx-auto">
+                    <h3 className={`font-heading font-semibold ${modernTheme ? 'text-white' : 'text-neutral-850'}`}>Message Conveyed</h3>
+                    <p className={`text-xs leading-relaxed font-body max-w-sm mx-auto ${modernTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>
                       Thank you. We have forwarded your credentials to our Colaba desk. A client consultant will respond within 24 hours.
                     </p>
                   </div>

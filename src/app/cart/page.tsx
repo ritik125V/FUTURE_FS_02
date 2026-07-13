@@ -21,24 +21,24 @@ export default function Cart() {
   };
 
   // Theme styling overrides
-  const pageBgClass = modernTheme ? 'bg-white' : 'bg-[#FBF4E8]';
+  const pageBgClass = modernTheme ? 'bg-[#0A0A0A] text-white' : 'bg-[#FBF4E8]';
   
   const summaryBoxClass = modernTheme
-    ? 'bg-neutral-50 border border-neutral-100 p-6 rounded-none'
+    ? 'bg-[#121212] border border-neutral-900 p-6 rounded-none text-white'
     : 'bg-[#FDFBF7] border border-amber-900/10 p-6 rounded-lg shadow-sm';
 
   const checkoutBtnStyle = modernTheme
-    ? 'w-full py-3 bg-neutral-900 text-white text-xs tracking-widest uppercase hover:bg-neutral-800 transition-colors font-body rounded-none flex items-center justify-center gap-2 mt-6'
+    ? 'w-full py-3 bg-white text-black text-xs tracking-widest uppercase hover:bg-[#E5A93B] hover:text-black transition-colors font-body rounded-none flex items-center justify-center gap-2 mt-6'
     : 'w-full py-4 bg-primary text-secondary text-xs tracking-wider uppercase hover:bg-accent hover:text-primary transition-all font-body rounded-md flex items-center justify-center gap-2 mt-6 border border-accent/20 shadow-md';
 
-  const lineItemBorderClass = modernTheme ? 'border-neutral-100' : 'border-amber-900/10';
+  const lineItemBorderClass = modernTheme ? 'border-neutral-900' : 'border-amber-900/10';
 
   // Local static SVG renderer helper for mini thumbnails in cart
   const renderCartItemThumbnail = (artStyle: string) => {
-    const strokeColor = modernTheme ? '#444444' : '#6B1E23';
+    const strokeColor = modernTheme ? '#FAFAFA' : '#6B1E23';
     return (
       <div className={`w-20 h-20 flex items-center justify-center border rounded p-2 ${
-        modernTheme ? 'bg-neutral-50 border-neutral-200' : 'bg-[#F4ECE1] border-amber-900/10'
+        modernTheme ? 'bg-neutral-900 border-neutral-850' : 'bg-[#F4ECE1] border-amber-900/10'
       }`}>
         <svg viewBox="0 0 100 100" className="w-12 h-12 opacity-80" fill="none">
           {artStyle === 'Madhubani' && <path d="M50 20 C60 15, 75 25, 70 45 C65 60, 55 70, 50 85 C45 70, 35 60, 30 45 C25 25, 40 15, 50 20 Z" stroke={strokeColor} strokeWidth="2" />}
@@ -59,15 +59,17 @@ export default function Cart() {
         <h1 className="text-3xl font-heading tracking-wide mb-10 text-center sm:text-left">Your Shopping Bag</h1>
 
         {cart.length === 0 ? (
-          <div className="text-center py-24 border border-dashed border-neutral-250 rounded-lg">
-            <ShoppingBag className="w-12 h-12 text-neutral-350 mx-auto mb-4" />
-            <h2 className="text-lg font-heading font-semibold text-neutral-800">Your shopping bag is empty</h2>
-            <p className="mt-2 text-xs text-neutral-450 font-body">Browse our heritage collections and find your wearable art piece.</p>
+          <div className={`text-center py-24 border border-dashed rounded-lg ${
+            modernTheme ? 'border-neutral-900 bg-[#121212]' : 'border-neutral-250'
+          }`}>
+            <ShoppingBag className="w-12 h-12 text-neutral-500 mx-auto mb-4" />
+            <h2 className={`text-lg font-heading font-semibold ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>Your shopping bag is empty</h2>
+            <p className={`mt-2 text-xs font-body ${modernTheme ? 'text-neutral-400' : 'text-neutral-455'}`}>Browse our heritage collections and find your wearable art piece.</p>
             <Link
               href="/shop"
               className={`inline-block mt-6 px-6 py-3 text-xs font-semibold tracking-wider uppercase transition-all ${
                 modernTheme
-                  ? 'bg-neutral-900 text-white hover:bg-neutral-800'
+                  ? 'bg-white text-black hover:bg-[#E5A93B]'
                   : 'bg-primary text-secondary border border-accent/20 hover:bg-accent hover:text-primary rounded-md'
               }`}
             >
@@ -83,40 +85,38 @@ export default function Cart() {
                 <div 
                   key={`${item.product.id}-${item.selectedVariant}`}
                   className={`flex flex-col sm:flex-row items-center justify-between p-4 border pb-6 sm:pb-4 gap-4 ${
-                    modernTheme ? 'bg-white border-neutral-100 rounded-none' : 'bg-[#FDFBF7] border-amber-900/10 rounded-lg shadow-sm'
+                    modernTheme ? 'bg-[#121212] border-neutral-900 rounded-none' : 'bg-[#FDFBF7] border-amber-900/10 rounded-lg shadow-sm'
                   }`}
                 >
                   {/* Thumbnail and Title */}
                   <div className="flex items-center gap-4 w-full sm:w-auto">
                     {renderCartItemThumbnail(item.product.artStyle)}
                     <div>
-                      <span className="text-[9px] uppercase tracking-widest text-accent font-semibold block mb-0.5">
+                      <span className="text-[9px] uppercase tracking-widest text-[#E5A93B] font-semibold block mb-0.5">
                         {item.product.artStyle} • {item.product.category}
                       </span>
-                      <h3 className="font-heading font-semibold text-sm leading-tight text-neutral-800">
+                      <h3 className={`font-heading font-semibold text-sm leading-tight ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>
                         {item.product.name}
                       </h3>
-                      <span className="text-[10px] text-neutral-400 font-body mt-1 block">
+                      <span className="text-[10px] text-neutral-500 font-body mt-1 block">
                         Alloy: {item.selectedVariant || '22kt Gold'}
                       </span>
                     </div>
-                  </div>
-
-                  {/* Quantity Modifier */}
+                  </div>                  {/* Quantity Modifier */}
                   <div className="flex items-center gap-6 justify-between w-full sm:w-auto mt-4 sm:mt-0">
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-neutral-450 font-body">Qty:</span>
-                      <div className={`flex items-center border ${modernTheme ? 'bg-white rounded-none border-neutral-200' : 'bg-[#FDFBF7] border-accent/20 rounded'}`}>
+                      <div className={`flex items-center border ${modernTheme ? 'bg-neutral-900 rounded-none border-neutral-800' : 'bg-[#FDFBF7] border-accent/20 rounded'}`}>
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity - 1, item.selectedVariant)}
-                          className="px-2 py-0.5 text-xs font-bold text-neutral-600 hover:text-neutral-900"
+                          className={`px-2 py-0.5 text-xs font-bold ${modernTheme ? 'text-neutral-400 hover:text-white' : 'text-neutral-600 hover:text-neutral-900'}`}
                         >
                           -
                         </button>
-                        <span className="px-2 text-xs font-bold text-neutral-800">{item.quantity}</span>
+                        <span className={`px-2 text-xs font-bold ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>{item.quantity}</span>
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity + 1, item.selectedVariant)}
-                          className="px-2 py-0.5 text-xs font-bold text-neutral-600 hover:text-neutral-900"
+                          className={`px-2 py-0.5 text-xs font-bold ${modernTheme ? 'text-neutral-400 hover:text-white' : 'text-neutral-600 hover:text-neutral-900'}`}
                         >
                           +
                         </button>
@@ -125,10 +125,10 @@ export default function Cart() {
 
                     {/* Price and Subtotal */}
                     <div className="text-right sm:w-28">
-                      <div className="text-xs font-semibold text-neutral-700">
+                      <div className={`text-xs font-semibold ${modernTheme ? 'text-neutral-300' : 'text-neutral-700'}`}>
                         {formatPrice(item.product.price)}
                       </div>
-                      <div className="text-xs font-bold text-accent mt-0.5">
+                      <div className={`text-xs font-bold mt-0.5 ${modernTheme ? 'text-[#E5A93B]' : 'text-accent'}`}>
                         Total: {formatPrice(item.product.price * item.quantity)}
                       </div>
                     </div>
@@ -136,7 +136,7 @@ export default function Cart() {
                     {/* Remove Action */}
                     <button
                       onClick={() => removeFromCart(item.product.id, item.selectedVariant)}
-                      className="p-2 text-neutral-400 hover:text-red-600 transition-colors"
+                      className={`p-2 transition-colors ${modernTheme ? 'text-neutral-500 hover:text-[#E5A93B]' : 'text-neutral-400 hover:text-red-650'}`}
                       title="Remove Item"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -150,27 +150,27 @@ export default function Cart() {
             {/* Cart Summary Panel Column (Right) */}
             <div className="lg:col-span-4">
               <div className={summaryBoxClass}>
-                <h3 className="font-heading font-semibold text-base uppercase tracking-widest border-b pb-3 text-neutral-800">
+                <h3 className={`font-heading font-semibold text-base uppercase tracking-widest border-b pb-3 ${modernTheme ? 'text-white border-neutral-900' : 'text-neutral-800'}`}>
                   Order Summary
                 </h3>
                 
                 <div className="space-y-3 mt-4 text-xs font-body">
-                  <div className="flex justify-between text-neutral-500">
+                  <div className="flex justify-between text-neutral-400">
                     <span>Subtotal ({cartCount} items):</span>
-                    <span className="font-semibold text-neutral-800">{formatPrice(cartTotal)}</span>
+                    <span className={`font-semibold ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>{formatPrice(cartTotal)}</span>
                   </div>
-                  <div className="flex justify-between text-neutral-500">
+                  <div className="flex justify-between text-neutral-400">
                     <span>Insured Premium Shipping:</span>
-                    <span className="font-semibold text-green-600">FREE</span>
+                    <span className="font-semibold text-green-500">FREE</span>
                   </div>
-                  <div className="flex justify-between text-neutral-500">
+                  <div className="flex justify-between text-neutral-400">
                     <span>GST (Including 3% Gold Tax):</span>
-                    <span className="font-semibold text-neutral-800">{formatPrice(cartTotal * 0.03)}</span>
+                    <span className={`font-semibold ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>{formatPrice(cartTotal * 0.03)}</span>
                   </div>
                   
                   <div className={`border-t pt-3 flex justify-between text-sm font-semibold mt-4 border-dashed ${lineItemBorderClass}`}>
-                    <span className="text-neutral-800">Est. Total:</span>
-                    <span className="text-accent text-base font-bold">{formatPrice(cartTotal * 1.03)}</span>
+                    <span className={modernTheme ? 'text-white' : 'text-neutral-800'}>Est. Total:</span>
+                    <span className={`${modernTheme ? 'text-[#E5A93B]' : 'text-accent'} text-base font-bold`}>{formatPrice(cartTotal * 1.03)}</span>
                   </div>
                 </div>
 

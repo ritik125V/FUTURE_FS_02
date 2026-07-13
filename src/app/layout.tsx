@@ -3,6 +3,7 @@ import { Marcellus, Cormorant_Garamond, Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { CartProvider } from "@/context/CartContext";
+import { LoadingWrapper } from "@/components/LoadingWrapper";
 
 const marcellus = Marcellus({
   weight: "400",
@@ -49,7 +50,9 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col transition-colors duration-500">
         <ThemeProvider>
           <CartProvider>
-            {children}
+            <LoadingWrapper>
+              {children}
+            </LoadingWrapper>
           </CartProvider>
         </ThemeProvider>
       </body>

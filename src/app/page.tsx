@@ -121,7 +121,7 @@ export default function Home() {
                   className="object-cover object-center filter brightness-[0.85]"
                 />
                 <div className={`absolute inset-0 ${
-                  modernTheme ? 'bg-white/80 dark:bg-black/55 backdrop-blur-[1.5px]' : 'bg-black/55'
+                  modernTheme ? 'bg-[#0A0A0A]/85 backdrop-blur-[1.5px]' : 'bg-black/55'
                 }`} />
               </motion.div>
             </AnimatePresence>
@@ -158,19 +158,19 @@ export default function Home() {
                 className="flex flex-col items-center"
               >
                 <span className={`text-[10px] tracking-[0.3em] uppercase block mb-3 font-body font-semibold ${
-                  modernTheme ? 'text-neutral-600' : 'text-accent'
+                  modernTheme ? 'text-[#E5A93B]' : 'text-accent'
                 }`}>
                   {slides[currentSlide].subtitle}
                 </span>
 
                 <h1 className={`text-3xl sm:text-5xl md:text-6xl font-heading font-light tracking-wide leading-tight max-w-3xl ${
-                  modernTheme ? 'text-neutral-900' : 'text-secondary'
+                  modernTheme ? 'text-white' : 'text-secondary'
                 }`}>
                   {slides[currentSlide].title}
                 </h1>
 
                 <p className={`mt-6 text-xs sm:text-sm max-w-xl leading-relaxed font-body ${
-                  modernTheme ? 'text-neutral-600' : 'text-secondary/85'
+                  modernTheme ? 'text-neutral-300' : 'text-secondary/85'
                 }`}>
                   {slides[currentSlide].description}
                 </p>
@@ -180,7 +180,7 @@ export default function Home() {
                     href={slides[currentSlide].link}
                     className={`px-8 py-3.5 text-xs font-semibold tracking-widest uppercase transition-all duration-300 inline-block ${
                       modernTheme 
-                        ? 'bg-neutral-900 text-white hover:bg-neutral-800 rounded-none' 
+                        ? 'bg-white text-black hover:bg-[#E5A93B] hover:text-black rounded-none' 
                         : 'bg-accent text-primary border border-accent hover:bg-primary hover:text-secondary rounded-md shadow-lg shadow-accent/15'
                     }`}
                   >
@@ -199,7 +199,7 @@ export default function Home() {
                   className="group flex flex-col items-center focus:outline-none cursor-pointer"
                 >
                   <div className={`h-[3px] w-12 transition-all duration-300 relative overflow-hidden ${
-                    modernTheme ? 'bg-neutral-200' : 'bg-white/20'
+                    modernTheme ? 'bg-neutral-800' : 'bg-white/20'
                   }`}>
                     {currentSlide === index && (
                       <motion.div
@@ -208,15 +208,15 @@ export default function Home() {
                         animate={{ left: '0%' }}
                         transition={{ duration: 7, ease: 'linear' }}
                         className={`absolute inset-0 ${
-                          modernTheme ? 'bg-neutral-900' : 'bg-accent'
+                          modernTheme ? 'bg-[#E5A93B]' : 'bg-accent'
                         }`}
                       />
                     )}
                   </div>
                   <span className={`text-[9px] font-body mt-2 tracking-wider ${
                     currentSlide === index
-                      ? (modernTheme ? 'text-neutral-900 font-semibold' : 'text-accent font-semibold')
-                      : 'text-neutral-450 hover:text-neutral-600'
+                      ? (modernTheme ? 'text-[#E5A93B] font-semibold' : 'text-accent font-semibold')
+                      : 'text-neutral-500 hover:text-neutral-350'
                   }`}>
                     0{index + 1}
                   </span>
@@ -234,39 +234,39 @@ export default function Home() {
 
         {/* Brand Values Block */}
         <section className={`py-16 transition-colors duration-500 ${
-          modernTheme ? 'bg-neutral-50/50' : 'bg-[#EFE3D0]/30'
+          modernTheme ? 'bg-[#121212] border-t border-b border-neutral-900' : 'bg-[#EFE3D0]/30'
         }`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
               <div className="p-6 flex flex-col md:flex-row items-center md:items-start gap-4">
-                <div className={`p-3 rounded-full border ${modernTheme ? 'bg-white text-neutral-850' : 'bg-primary/5 text-primary border-primary/20'}`}>
+                <div className={`p-3 rounded-full border ${modernTheme ? 'bg-neutral-950 text-[#E5A93B] border-neutral-800' : 'bg-primary/5 text-primary border-primary/20'}`}>
                   <Feather className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-heading font-semibold text-lg">Hand-Chiseled Detailing</h3>
-                  <p className="mt-2 text-xs text-neutral-500 leading-relaxed font-body">
+                  <p className={`mt-2 text-xs leading-relaxed font-body ${modernTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>
                     We steer clear of sterile machine casting. Every leaf scroll, scale boundary, and stick boundary is hand-engraved by master goldsmiths.
                   </p>
                 </div>
               </div>
               <div className="p-6 flex flex-col md:flex-row items-center md:items-start gap-4">
-                <div className={`p-3 rounded-full border ${modernTheme ? 'bg-white text-neutral-850' : 'bg-primary/5 text-primary border-primary/20'}`}>
+                <div className={`p-3 rounded-full border ${modernTheme ? 'bg-neutral-950 text-[#E5A93B] border-neutral-800' : 'bg-primary/5 text-primary border-primary/20'}`}>
                   <Compass className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-heading font-semibold text-lg">Authentic Sourcing</h3>
-                  <p className="mt-2 text-xs text-neutral-500 leading-relaxed font-body">
+                  <p className={`mt-2 text-xs leading-relaxed font-body ${modernTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>
                     We partner with national craft councils to source motifs directly from ancestral clusters, ensuring full attribution and royalties to rural artists.
                   </p>
                 </div>
               </div>
               <div className="p-6 flex flex-col md:flex-row items-center md:items-start gap-4">
-                <div className={`p-3 rounded-full border ${modernTheme ? 'bg-white text-neutral-850' : 'bg-primary/5 text-primary border-primary/20'}`}>
+                <div className={`p-3 rounded-full border ${modernTheme ? 'bg-neutral-950 text-[#E5A93B] border-neutral-800' : 'bg-primary/5 text-primary border-primary/20'}`}>
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-heading font-semibold text-lg">Limited Edition Heritage</h3>
-                  <p className="mt-2 text-xs text-neutral-500 leading-relaxed font-body">
+                  <p className={`mt-2 text-xs leading-relaxed font-body ${modernTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>
                     Each design is logged and limited to a run of 50 serialized items worldwide to preserve exclusivity and heirloom worth.
                   </p>
                 </div>
@@ -292,7 +292,7 @@ export default function Home() {
                 href={`/shop?style=${art.name}`}
                 className={`group border relative p-6 flex flex-col justify-between aspect-[3/4] transition-all duration-500 overflow-hidden ${
                   modernTheme
-                    ? 'bg-neutral-50 border-neutral-100 rounded-none hover:bg-neutral-900 hover:text-white'
+                    ? 'bg-[#121212] border-neutral-900 rounded-none hover:bg-neutral-950 hover:border-[#E5A93B]/45 hover:text-white'
                     : 'bg-[#FDFBF7] border-amber-900/10 rounded-lg hover:border-accent/40 shadow-sm hover:shadow-md'
                 }`}
               >
@@ -304,12 +304,12 @@ export default function Home() {
                 <div>
                   <div className="flex justify-between items-center mb-4">
                     <span className={`text-[10px] tracking-widest uppercase border px-2 py-0.5 rounded-full ${
-                      modernTheme ? 'border-neutral-200 text-neutral-600 group-hover:text-white' : art.accentColor
+                      modernTheme ? 'border-neutral-800 text-neutral-400 group-hover:text-[#E5A93B] group-hover:border-[#E5A93B]/40' : art.accentColor
                     }`}>
                       {art.region}
                     </span>
                   </div>
-                  <h3 className="text-xl font-heading font-semibold tracking-wide group-hover:text-accent transition-colors">
+                  <h3 className="text-xl font-heading font-semibold tracking-wide group-hover:text-[#E5A93B] transition-colors">
                     {art.name}
                   </h3>
                   <p className="mt-3 text-xs text-neutral-400 leading-relaxed font-body group-hover:text-neutral-300">
@@ -328,18 +328,18 @@ export default function Home() {
 
         {/* Featured Products */}
         <section className={`py-20 transition-colors duration-500 ${
-          modernTheme ? 'bg-white' : 'bg-[#FBF4E8]'
+          modernTheme ? 'bg-[#0A0A0A]' : 'bg-[#FBF4E8]'
         }`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row items-center justify-between mb-12 text-center sm:text-left gap-4">
               <div>
-                <span className="text-[10px] tracking-widest uppercase text-neutral-400 font-body block mb-2">Curated Highlights</span>
+                <span className="text-[10px] tracking-widest uppercase text-neutral-455 font-body block mb-2">Curated Highlights</span>
                 <h2 className="text-3xl font-heading tracking-wide">The Heirloom Gallery</h2>
               </div>
               <Link 
                 href="/shop"
                 className={`text-xs uppercase tracking-widest font-semibold flex items-center gap-2 group ${
-                  modernTheme ? 'text-neutral-900 hover:opacity-75' : 'text-primary hover:text-accent'
+                  modernTheme ? 'text-white hover:text-[#E5A93B]' : 'text-primary hover:text-accent'
                 }`}
               >
                 <span>View Full Catalogue</span>
@@ -361,18 +361,18 @@ export default function Home() {
             <span className="text-[10px] tracking-[0.25em] uppercase text-accent font-body block mb-4">Our Narrative Creed</span>
             <h2 className="text-3xl sm:text-4xl font-heading tracking-wide mb-6">A Legacy of Adornment</h2>
             <blockquote className={`text-base sm:text-lg italic font-serif leading-relaxed mb-8 ${
-              modernTheme ? 'text-neutral-600' : 'text-primary/90'
+              modernTheme ? 'text-neutral-300' : 'text-primary/90'
             }`}>
               &ldquo;Gehna was founded not to replicate old patterns, but to ensure that the delicate lines painted on Jitwarpur mud walls or block-printed with indigo are kept alive on fine 22-karat gold. We build jewelry that honors the hands that drew the stories first.&rdquo;
             </blockquote>
-            <p className="text-xs text-neutral-500 max-w-xl mx-auto leading-relaxed font-body mb-8">
+            <p className="text-xs text-neutral-400 max-w-xl mx-auto leading-relaxed font-body mb-8">
               Every year, we establish rural craft camps in partner districts. Our design coordinates are fine-tuned alongside local traditional artists to make sure each earring, necklace, and ring carries the specific, uncompromised spiritual weight of its origins.
             </p>
             <Link
               href="/about"
               className={`inline-block px-8 py-3.5 text-xs font-semibold tracking-widest uppercase transition-all ${
                 modernTheme
-                  ? 'bg-neutral-950 text-white hover:bg-neutral-800 rounded-none'
+                  ? 'bg-white text-black hover:bg-[#E5A93B] hover:text-black rounded-none'
                   : 'bg-primary text-secondary border border-accent/20 hover:bg-accent hover:text-primary rounded-md'
               }`}
             >

@@ -66,13 +66,13 @@ export default function ProductDetail() {
 
   // SVG art rendering helper for Product Detail main image
   const renderProductIllustrationLarge = () => {
-    const bgClass = modernTheme ? 'bg-neutral-50' : 'bg-[#F4ECE1]';
-    const strokeColor = modernTheme ? '#222222' : '#6B1E23';
-    const accentColor = '#C9971B';
+    const bgClass = modernTheme ? 'bg-neutral-900' : 'bg-[#F4ECE1]';
+    const strokeColor = modernTheme ? '#FAFAFA' : '#6B1E23';
+    const accentColor = '#E5A93B';
 
     return (
       <div className={`relative w-full aspect-square flex items-center justify-center p-12 transition-colors duration-500 rounded-lg overflow-hidden border ${
-        modernTheme ? 'border-neutral-100' : 'border-amber-900/10'
+        modernTheme ? 'border-neutral-900' : 'border-amber-900/10'
       } ${bgClass}`}>
         <svg viewBox="0 0 100 100" className="w-48 h-48 opacity-90" fill="none">
           {product.artStyle === 'Madhubani' && (
@@ -141,21 +141,21 @@ export default function ProductDetail() {
   };
 
   // Theme styling overrides
-  const detailBgClass = modernTheme ? 'bg-white' : 'bg-[#FBF4E8]';
+  const detailBgClass = modernTheme ? 'bg-[#0A0A0A] text-white' : 'bg-[#FBF4E8]';
   const nameStyle = modernTheme 
-    ? 'text-neutral-900 font-heading text-3xl sm:text-4xl font-light tracking-tight'
+    ? 'text-white font-heading text-3xl sm:text-4xl font-light tracking-tight'
     : 'text-primary font-heading text-3xl sm:text-4xl font-bold tracking-wide';
 
   const storyBoxStyle = modernTheme
-    ? 'bg-neutral-50 border border-neutral-100 p-8 rounded-none'
+    ? 'bg-[#121212] border border-neutral-900 p-8 rounded-none text-white'
     : 'bg-[#FDFBF7] border border-amber-900/10 p-8 rounded-lg shadow-sm relative overflow-hidden';
 
   const primaryBtnStyle = modernTheme
-    ? 'w-full sm:w-auto px-8 py-3.5 bg-neutral-900 text-white text-xs tracking-widest uppercase hover:bg-neutral-800 transition-colors font-body rounded-none flex items-center justify-center gap-2'
+    ? 'w-full sm:w-auto px-8 py-3.5 bg-white text-black text-xs tracking-widest uppercase hover:bg-[#E5A93B] hover:text-black transition-colors font-body rounded-none flex items-center justify-center gap-2'
     : 'w-full sm:w-auto px-8 py-4 bg-primary text-secondary text-xs tracking-wider uppercase hover:bg-accent hover:text-primary transition-all font-body rounded-md flex items-center justify-center gap-2 border border-accent/20 shadow-lg shadow-primary/10';
 
   const quantityBtnStyle = modernTheme
-    ? 'border border-neutral-200 bg-white rounded-none'
+    ? 'border border-neutral-800 bg-neutral-900 rounded-none'
     : 'border border-accent/25 bg-[#FDFBF7] rounded-md';
 
   return (
@@ -182,7 +182,7 @@ export default function ProductDetail() {
           <div className="md:col-span-6">
             {!imgError ? (
               <div className={`relative w-full aspect-square overflow-hidden rounded-lg border ${
-                modernTheme ? 'border-neutral-100 bg-neutral-50' : 'border-amber-900/10 bg-[#F4ECE1]'
+                modernTheme ? 'border-neutral-900 bg-neutral-900' : 'border-amber-900/10 bg-[#F4ECE1]'
               }`}>
                 <Image
                   src={product.image}
@@ -226,12 +226,12 @@ export default function ProductDetail() {
 
               {/* Specifications List */}
               <div className={`border-t border-b py-4 space-y-2 text-xs font-body ${
-                modernTheme ? 'border-neutral-100' : 'border-amber-900/10'
+                modernTheme ? 'border-neutral-900' : 'border-amber-900/10'
               }`}>
                 {product.details.map((detail, index) => (
                   <div key={index} className="flex justify-between">
-                    <span className="text-neutral-400">{detail.split(':')[0]}:</span>
-                    <span className="font-medium text-neutral-800">{detail.split(':')[1]}</span>
+                    <span className="text-neutral-450">{detail.split(':')[0]}:</span>
+                    <span className={`font-medium ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>{detail.split(':')[1]}</span>
                   </div>
                 ))}
               </div>
@@ -247,8 +247,8 @@ export default function ProductDetail() {
                         onClick={() => setSelectedVariant(v)}
                         className={`text-xs px-4 py-2 border transition-all ${
                           selectedVariant === v
-                            ? (modernTheme ? 'border-neutral-900 bg-neutral-900 text-white rounded-none' : 'border-primary bg-primary text-secondary rounded-md')
-                            : (modernTheme ? 'border-neutral-250 bg-white text-neutral-500 rounded-none' : 'border-accent/25 bg-[#FDFBF7] text-[#2B1B14] rounded-md')
+                            ? (modernTheme ? 'border-[#E5A93B] bg-[#E5A93B] text-black font-semibold rounded-none' : 'border-primary bg-primary text-secondary rounded-md')
+                            : (modernTheme ? 'border-neutral-850 bg-neutral-900 text-neutral-400 rounded-none hover:text-white' : 'border-accent/25 bg-[#FDFBF7] text-[#2B1B14] rounded-md')
                         }`}
                       >
                         {v}
@@ -264,14 +264,14 @@ export default function ProductDetail() {
                 <div className={`flex items-center ${quantityBtnStyle}`}>
                   <button 
                     onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                    className="px-3 py-1 text-sm font-bold text-neutral-600 hover:text-neutral-900"
+                    className={`px-3 py-1 text-sm font-bold ${modernTheme ? 'text-neutral-400 hover:text-white' : 'text-neutral-600 hover:text-neutral-900'}`}
                   >
                     -
                   </button>
-                  <span className="px-3 text-xs font-bold text-neutral-800">{quantity}</span>
+                  <span className={`px-3 text-xs font-bold ${modernTheme ? 'text-white' : 'text-neutral-800'}`}>{quantity}</span>
                   <button 
                     onClick={() => setQuantity(q => q + 1)}
-                    className="px-3 py-1 text-sm font-bold text-neutral-600 hover:text-neutral-900"
+                    className={`px-3 py-1 text-sm font-bold ${modernTheme ? 'text-neutral-400 hover:text-white' : 'text-neutral-600 hover:text-neutral-900'}`}
                   >
                     +
                   </button>
@@ -295,7 +295,7 @@ export default function ProductDetail() {
                 className={`p-3 border transition-colors rounded-md ${
                   isFavorite 
                     ? 'border-red-500 text-red-500 bg-red-50' 
-                    : (modernTheme ? 'border-neutral-250 text-neutral-400 hover:text-neutral-900 rounded-none' : 'border-accent/20 text-[#2B1B14]/40 hover:text-accent')
+                    : (modernTheme ? 'border-neutral-800 text-neutral-450 hover:text-white bg-neutral-900 rounded-none' : 'border-accent/20 text-[#2B1B14]/40 hover:text-accent')
                 }`}
                 title="Add to Wishlist"
               >

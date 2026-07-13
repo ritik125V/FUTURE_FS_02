@@ -83,21 +83,21 @@ function ShopContent() {
   const genders = ['All', 'Women', 'Men', 'Gender-Neutral'];
 
   // Theme styling overrides
-  const pageBgClass = modernTheme ? 'bg-white' : 'bg-[#FBF4E8]';
+  const pageBgClass = modernTheme ? 'bg-[#0A0A0A] text-white' : 'bg-[#FBF4E8]';
   const sidebarClass = modernTheme 
-    ? 'bg-neutral-50 border border-neutral-100 rounded-none' 
+    ? 'bg-[#121212] border border-neutral-900 rounded-none text-white' 
     : 'bg-[#FDFBF7] border border-amber-900/10 rounded-lg shadow-sm';
 
   const filterHeadingClass = modernTheme
-    ? 'text-xs font-semibold tracking-widest uppercase text-neutral-900 font-heading mb-4'
+    ? 'text-xs font-semibold tracking-widest uppercase text-white font-heading mb-4 border-b border-neutral-800 pb-2'
     : 'text-xs font-bold tracking-widest uppercase text-primary font-heading mb-4 border-b border-accent/20 pb-2';
 
   const buttonActiveStyle = modernTheme
-    ? 'bg-neutral-900 text-white font-medium rounded-none'
+    ? 'bg-[#E5A93B] text-black font-semibold rounded-none border border-[#E5A93B]'
     : 'bg-primary text-secondary font-semibold rounded-md border border-accent/20';
 
   const buttonInactiveStyle = modernTheme
-    ? 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100/50 rounded-none'
+    ? 'text-neutral-400 hover:text-white hover:bg-neutral-900 rounded-none'
     : 'text-[#2B1B14] hover:text-accent hover:bg-amber-900/5 rounded-md';
 
   return (
@@ -121,7 +121,7 @@ function ShopContent() {
             <button
               onClick={() => setShowMobileFilters(true)}
               className={`md:hidden flex items-center gap-2 px-4 py-2 border text-xs tracking-wider uppercase font-semibold ${
-                modernTheme ? 'border-neutral-200 rounded-none' : 'border-accent/30 rounded-md bg-[#FDFBF7]'
+                modernTheme ? 'border-neutral-900 rounded-none bg-[#121212] text-white hover:border-[#E5A93B]/40' : 'border-accent/30 rounded-md bg-[#FDFBF7]'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -135,7 +135,7 @@ function ShopContent() {
                 onChange={(e) => setSortBy(e.target.value)}
                 className={`text-xs p-2.5 focus:outline-none ${
                   modernTheme 
-                    ? 'border border-neutral-200 rounded-none bg-white' 
+                    ? 'border border-neutral-900 rounded-none bg-[#121212] text-white focus:border-[#E5A93B]' 
                     : 'border border-accent/20 rounded-md bg-[#FDFBF7] text-[#2B1B14]'
                 }`}
               >
@@ -238,14 +238,14 @@ function ShopContent() {
 
       {/* Mobile Drawer Slide-out Filters */}
       {showMobileFilters && (
-        <div className="fixed inset-0 z-50 flex md:hidden bg-black/50 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex md:hidden bg-black/55 backdrop-blur-sm">
           <div className={`ml-auto w-80 max-w-full h-full flex flex-col justify-between p-6 transition-colors duration-500 overflow-y-auto ${
-            modernTheme ? 'bg-white' : 'bg-[#FBF4E8]'
+            modernTheme ? 'bg-[#0E0E0E] border-l border-neutral-900 text-white' : 'bg-[#FBF4E8]'
           }`}>
             <div>
-              <div className="flex items-center justify-between border-b pb-4 mb-6">
+              <div className="flex items-center justify-between border-b pb-4 mb-6 border-neutral-800">
                 <span className="font-heading font-semibold text-base uppercase tracking-wider">Catalogue Filters</span>
-                <button onClick={() => setShowMobileFilters(false)}>
+                <button onClick={() => setShowMobileFilters(false)} className="text-neutral-450 hover:text-white">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -263,8 +263,8 @@ function ShopContent() {
                       }}
                       className={`text-center text-xs py-2 px-3 transition-all border ${
                         selectedStyle === style 
-                          ? (modernTheme ? 'bg-neutral-900 border-neutral-900 text-white' : 'bg-primary border-primary text-secondary')
-                          : 'border-neutral-250 text-neutral-500'
+                          ? (modernTheme ? 'bg-[#E5A93B] border-[#E5A93B] text-black font-semibold' : 'bg-primary border-primary text-secondary')
+                          : (modernTheme ? 'border-neutral-800 text-neutral-400 bg-neutral-900' : 'border-neutral-250 text-neutral-500')
                       }`}
                     >
                       {style}
@@ -286,8 +286,8 @@ function ShopContent() {
                       }}
                       className={`text-center text-xs py-2 px-3 transition-all border ${
                         selectedCategory === cat 
-                          ? (modernTheme ? 'bg-neutral-900 border-neutral-900 text-white' : 'bg-primary border-primary text-secondary')
-                          : 'border-neutral-250 text-neutral-500'
+                          ? (modernTheme ? 'bg-[#E5A93B] border-[#E5A93B] text-black font-semibold' : 'bg-primary border-primary text-secondary')
+                          : (modernTheme ? 'border-neutral-800 text-neutral-400 bg-neutral-900' : 'border-neutral-250 text-neutral-500')
                       }`}
                     >
                       {cat}
@@ -309,8 +309,8 @@ function ShopContent() {
                       }}
                       className={`text-center text-xs py-2 px-3 transition-all border ${
                         selectedGender === gen 
-                          ? (modernTheme ? 'bg-neutral-900 border-neutral-900 text-white' : 'bg-primary border-primary text-secondary')
-                          : 'border-neutral-250 text-neutral-500'
+                          ? (modernTheme ? 'bg-[#E5A93B] border-[#E5A93B] text-black font-semibold' : 'bg-primary border-primary text-secondary')
+                          : (modernTheme ? 'border-neutral-800 text-neutral-400 bg-neutral-900' : 'border-neutral-250 text-neutral-500')
                       }`}
                     >
                       {gen}
@@ -326,7 +326,9 @@ function ShopContent() {
                 updateFilters('All', 'All', 'All');
                 setShowMobileFilters(false);
               }}
-              className="w-full py-3 bg-red-700/10 text-red-950 font-semibold uppercase tracking-widest text-xs mt-8 text-center"
+              className={`w-full py-3 font-semibold uppercase tracking-widest text-xs mt-8 text-center ${
+                modernTheme ? 'bg-red-950/40 text-red-400 border border-red-900/30' : 'bg-red-700/10 text-red-950'
+              }`}
             >
               Reset All Filters
             </button>
